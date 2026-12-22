@@ -2,6 +2,7 @@
 
 namespace Dataloft\Carrental;
 
+use Illuminate\Support\Arr;
 use Exception;
 use Illuminate\Cache\Repository;
 use Illuminate\Contracts\Cache\Store;
@@ -28,9 +29,9 @@ class ConnectionManager
             $default_connection_config = config('carrental.connections.'.$default_connection_name);
             if (!empty($default_connection_config)) {
                 $this->defaultConnection = new Connection($this->cache, $this->logger,
-                    array_get($default_connection_config, 'wsdl_base_url'),
-                    array_get($default_connection_config, 'login'),
-                    array_get($default_connection_config, 'password')
+                    Arr::get($default_connection_config, 'wsdl_base_url'),
+                    Arr::get($default_connection_config, 'login'),
+                    Arr::get($default_connection_config, 'password')
                 );
             }
         }

@@ -2,6 +2,8 @@
 
 namespace Dataloft\Carrental\Lib;
 
+use Illuminate\Support\Arr;
+
 use Dataloft\Carrental\Lib\Interfaces\LocationInterface;
 
 /**
@@ -33,6 +35,6 @@ class Location extends MappingModel implements LocationInterface
 
     public function getLocationUUID()
     {
-        return array_get($this->attributes, 'UUID');
+        return Arr::get($this->attributes, 'UUID');
     }
 }

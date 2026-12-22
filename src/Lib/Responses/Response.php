@@ -2,6 +2,8 @@
 
 namespace Dataloft\Carrental\Lib\Responses;
 
+use Illuminate\Support\Arr;
+
 use Dataloft\Carrental\Lib\Exceptions\InvalidRequestException;
 use Dataloft\Carrental\Lib\Requests\Request;
 use Illuminate\Contracts\Support\Arrayable;
@@ -21,7 +23,7 @@ class Response implements Arrayable
         $this->response_data = json_decode($raw_response->return, true);
 
         if (isset($this->response_data['result']) && $this->response_data['result'] !== 'true') {
-            throw new InvalidRequestException(array_get($this->response_data, 'error', ''), array_get($this->response_data, 'faultcode', 0));
+            throw new InvalidRequestException(Arr::get($this->response_data, 'error', ''), Arr::get($this->response_data, 'faultcode', 0));
         }
     }
 

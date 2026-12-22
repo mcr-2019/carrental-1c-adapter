@@ -2,6 +2,8 @@
 
 namespace Dataloft\Carrental\Lib;
 
+use Illuminate\Support\Arr;
+
 use Carbon\Carbon;
 use Dataloft\Carrental\Lib\Interfaces\VehicleInterface;
 use Illuminate\Contracts\Support\Arrayable;
@@ -90,6 +92,6 @@ class Vehicle extends MappingModel implements VehicleInterface
 
     public function getVehicleUUID()
     {
-        return array_get($this->attributes, 'UUID');
+        return Arr::get($this->attributes, 'UUID');
     }
 }
